@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 36 44" width="216" height="264" role="img" aria-label="ジャンプするクマ">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" width="600" height="132" role="img" aria-label="ジャンプしながら進むクマ">
   <style>
     .frames { animation: frames 1040ms step-end infinite; image-rendering: pixelated; }
     .jump   { animation: jump 1040ms step-end infinite; }
+    .hop    { animation: hop 1040ms step-end infinite; }
+    .walk   { animation: walk 10400ms steps(10, end) infinite; }
     .shadow { animation: shadow 1040ms step-end infinite; transform-box: fill-box; transform-origin: center; }
     @keyframes frames {
       0%     { transform: translateX(0); }
@@ -21,6 +23,22 @@
       70.19% { transform: translateY(0); }
       100%   { transform: translateY(0); }
     }
+    /* 1回のジャンプ中に、空中でだけ前へ進む */
+    @keyframes hop {
+      0%     { transform: translateX(0); }
+      29.81% { transform: translateX(4px); }
+      36.54% { transform: translateX(8px); }
+      43.27% { transform: translateX(12px); }
+      56.73% { transform: translateX(16px); }
+      63.46% { transform: translateX(20px); }
+      70.19% { transform: translateX(24px); }
+      100%   { transform: translateX(24px); }
+    }
+    /* ジャンプ1回ごとにスタート位置を24ずつ進める(10回で画面の端から端まで) */
+    @keyframes walk {
+      from { transform: translateX(0); }
+      to   { transform: translateX(240px); }
+    }
     @keyframes shadow {
       0%     { transform: scaleX(1); }
       29.81% { transform: scaleX(0.75); }
@@ -32,17 +50,23 @@
       100%   { transform: scaleX(1); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .frames, .jump, .shadow { animation: none; }
+      .frames, .jump, .hop, .shadow { animation: none; }
+      .walk { animation: none; transform: translateX(120px); }
     }
   </style>
   <defs><clipPath id="c"><rect width="32" height="32"/></clipPath></defs>
 
-  <rect class="shadow" x="8" y="43" width="16" height="1" fill="#c8c8c8"/>
-
-  <g transform="translate(0 11)">
-    <g class="jump">
-      <g clip-path="url(#c)">
-        <image class="frames" width="96" height="32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAYAAADtwH1UAAACeElEQVR42u1avU4CQRCePbbCjl6h096EhMIXMDZQ8BLGBBPxIbCAhpewkIb4AhYkJvRQqdDTQWfWgrtzgeNu9mdu94xT3c/Mznzfzs7+ZAH+xakwhI5Q1Ne18VVI8Wc1KAbNSvzSGa1Q3hNsmK8EuMbPMQ2+f30fNIzRr1dLxtm3B0ZoECBMRyElfo4NQoXMerUUB2FDHCYAOf4ga47ojFZaQOrVko3yo02ArTmSGn9guwbKOqGt8JkA1/i5SjSDZgWuGufx++XjBAAApr3Grw7Mra5A9gnIKkOyzqBZsTIHUOLnJgFNe404iDzEQQKQ4w9UDd4m84Mgjv3Lg4C8xTZ+pREQ17fRBL0MpCBAHgV5JgAFfq7i/PPlHqVba/VJOsFlAlDh15oDaq3+QTBJ34pAgGv8ARRQaq0+6lsRpJAd8JdEqwOShhpl+fFNbOJnKpsh1dNAmztR3TnAdgy28Ssd72InNilQZnM37CAByPHrnK/bHmG+JwApfoZ1fHZ9oeR58Tqz2RGuEoAcf1qA4vn2JH5pD9eoQCLHCbbMRwJc40dtxNrDtdTgMl051Nu10cu+XRAzEwKMTkQp8ad2wMPHafg00wrc1N5xAuSC3+g4mlp8SQBK4enDfxlnVVQDsZJgLwp0RSU3/Fy9UVzJKAoBrvFzTO3VIVS2Na3FDhIgN/xM4XKT0FiD616QEnLwEQGqHZDQBjO4EEaCX3VIimgZGC73mOJ/8I0A1/i5ChlPN2UAWAAAQPeI4l2w/Q83ZeiONyZ1lyX730p3vEkkQNIRR3S0yafAH2Ady+CxEtoIG8Ad+gefbkdn2QuCMxnX/tPaZho6O/IDrf3SB6H5ZWAAAAAASUVORK5CYII="/>
+  <g transform="translate(-36 0)">
+    <g class="walk">
+      <g class="hop">
+        <rect class="shadow" x="8" y="43" width="16" height="1" fill="#c8c8c8"/>
+        <g transform="translate(0 11)">
+          <g class="jump">
+            <g clip-path="url(#c)">
+              <image class="frames" width="96" height="32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAYAAADtwH1UAAACeElEQVR42u1avU4CQRCePbbCjl6h096EhMIXMDZQ8BLGBBPxIbCAhpewkIb4AhYkJvRQqdDTQWfWgrtzgeNu9mdu94xT3c/Mznzfzs7+ZAH+xakwhI5Q1Ne18VVI8Wc1KAbNSvzSGa1Q3hNsmK8EuMbPMQ2+f30fNIzRr1dLxtm3B0ZoECBMRyElfo4NQoXMerUUB2FDHCYAOf4ga47ojFZaQOrVko3yo02ArTmSGn9guwbKOqGt8JkA1/i5SjSDZgWuGufx++XjBAAApr3Grw7Mra5A9gnIKkOyzqBZsTIHUOLnJgFNe404iDzEQQKQ4w9UDd4m84Mgjv3Lg4C8xTZ+pREQ17fRBL0MpCBAHgV5JgAFfq7i/PPlHqVba/VJOsFlAlDh15oDaq3+QTBJ34pAgGv8ARRQaq0+6lsRpJAd8JdEqwOShhpl+fFNbOJnKpsh1dNAmztR3TnAdgy28Ssd72InNilQZnM37CAByPHrnK/bHmG+JwApfoZ1fHZ9oeR58Tqz2RGuEoAcf1qA4vn2JH5pD9eoQCLHCbbMRwJc40dtxNrDtdTgMl051Nu10cu+XRAzEwKMTkQp8ad2wMPHafg00wrc1N5xAuSC3+g4mlp8SQBK4enDfxlnVVQDsZJgLwp0RSU3/Fy9UVzJKAoBrvFzTO3VIVS2Na3FDhIgN/xM4XKT0FiD616QEnLwEQGqHZDQBjO4EEaCX3VIimgZGC73mOJ/8I0A1/i5ChlPN2UAWAAAQPeI4l2w/Q83ZeiONyZ1lyX730p3vEkkQNIRR3S0yafAH2Ady+CxEtoIG8Ad+gefbkdn2QuCMxnX/tPaZho6O/IDrf3SB6H5ZWAAAAAASUVORK5CYII="/>
+            </g>
+          </g>
+        </g>
       </g>
     </g>
   </g>
