@@ -2,8 +2,7 @@
   <style>
     .frames { animation: frames 1040ms step-end infinite; image-rendering: pixelated; }
     .jump   { animation: jump 1040ms step-end infinite; }
-    .hop    { animation: hop 1040ms step-end infinite; }
-    .walk   { animation: walk 10400ms steps(10, end) infinite; }
+    .walk   { animation: walk 10400ms step-end infinite; }
     .shadow { animation: shadow 1040ms step-end infinite; transform-box: fill-box; transform-origin: center; }
     @keyframes frames {
       0%     { transform: translateX(0); }
@@ -23,21 +22,30 @@
       70.19% { transform: translateY(0); }
       100%   { transform: translateY(0); }
     }
-    /* 1回のジャンプ中に、空中でだけ前へ進む */
-    @keyframes hop {
-      0%     { transform: translateX(0); }
-      29.81% { transform: translateX(4px); }
-      36.54% { transform: translateX(8px); }
-      43.27% { transform: translateX(12px); }
-      56.73% { transform: translateX(16px); }
-      63.46% { transform: translateX(20px); }
-      70.19% { transform: translateX(24px); }
-      100%   { transform: translateX(24px); }
-    }
-    /* ジャンプ1回ごとにスタート位置を24ずつ進める(10回で画面の端から端まで) */
+    /* 10回のジャンプ分の横位置(右から左へ。空中にいる間だけ進む) */
     @keyframes walk {
-      from { transform: translateX(0); }
-      to   { transform: translateX(240px); }
+      0%      { transform: translateX(0); }
+      2.981%  { transform: translateX(-4px); }   3.654%  { transform: translateX(-8px); }   4.327%  { transform: translateX(-12px); }
+      5.673%  { transform: translateX(-16px); }  6.346%  { transform: translateX(-20px); }  7.019%  { transform: translateX(-24px); }
+      12.981% { transform: translateX(-28px); }  13.654% { transform: translateX(-32px); }  14.327% { transform: translateX(-36px); }
+      15.673% { transform: translateX(-40px); }  16.346% { transform: translateX(-44px); }  17.019% { transform: translateX(-48px); }
+      22.981% { transform: translateX(-52px); }  23.654% { transform: translateX(-56px); }  24.327% { transform: translateX(-60px); }
+      25.673% { transform: translateX(-64px); }  26.346% { transform: translateX(-68px); }  27.019% { transform: translateX(-72px); }
+      32.981% { transform: translateX(-76px); }  33.654% { transform: translateX(-80px); }  34.327% { transform: translateX(-84px); }
+      35.673% { transform: translateX(-88px); }  36.346% { transform: translateX(-92px); }  37.019% { transform: translateX(-96px); }
+      42.981% { transform: translateX(-100px); } 43.654% { transform: translateX(-104px); } 44.327% { transform: translateX(-108px); }
+      45.673% { transform: translateX(-112px); } 46.346% { transform: translateX(-116px); } 47.019% { transform: translateX(-120px); }
+      52.981% { transform: translateX(-124px); } 53.654% { transform: translateX(-128px); } 54.327% { transform: translateX(-132px); }
+      55.673% { transform: translateX(-136px); } 56.346% { transform: translateX(-140px); } 57.019% { transform: translateX(-144px); }
+      62.981% { transform: translateX(-148px); } 63.654% { transform: translateX(-152px); } 64.327% { transform: translateX(-156px); }
+      65.673% { transform: translateX(-160px); } 66.346% { transform: translateX(-164px); } 67.019% { transform: translateX(-168px); }
+      72.981% { transform: translateX(-172px); } 73.654% { transform: translateX(-176px); } 74.327% { transform: translateX(-180px); }
+      75.673% { transform: translateX(-184px); } 76.346% { transform: translateX(-188px); } 77.019% { transform: translateX(-192px); }
+      82.981% { transform: translateX(-196px); } 83.654% { transform: translateX(-200px); } 84.327% { transform: translateX(-204px); }
+      85.673% { transform: translateX(-208px); } 86.346% { transform: translateX(-212px); } 87.019% { transform: translateX(-216px); }
+      92.981% { transform: translateX(-220px); } 93.654% { transform: translateX(-224px); } 94.327% { transform: translateX(-228px); }
+      95.673% { transform: translateX(-232px); } 96.346% { transform: translateX(-236px); } 97.019% { transform: translateX(-240px); }
+      100%    { transform: translateX(-240px); }
     }
     @keyframes shadow {
       0%     { transform: scaleX(1); }
@@ -50,21 +58,19 @@
       100%   { transform: scaleX(1); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .frames, .jump, .hop, .shadow { animation: none; }
-      .walk { animation: none; transform: translateX(120px); }
+      .frames, .jump, .shadow { animation: none; }
+      .walk { animation: none; transform: translateX(-120px); }
     }
   </style>
   <defs><clipPath id="c"><rect width="32" height="32"/></clipPath></defs>
 
-  <g transform="translate(-36 0)">
+  <g transform="translate(204 0)">
     <g class="walk">
-      <g class="hop">
-        <rect class="shadow" x="8" y="43" width="16" height="1" fill="#c8c8c8"/>
-        <g transform="translate(0 11)">
-          <g class="jump">
-            <g clip-path="url(#c)">
-              <image class="frames" width="96" height="32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAYAAADtwH1UAAACeElEQVR42u1avU4CQRCePbbCjl6h096EhMIXMDZQ8BLGBBPxIbCAhpewkIb4AhYkJvRQqdDTQWfWgrtzgeNu9mdu94xT3c/Mznzfzs7+ZAH+xakwhI5Q1Ne18VVI8Wc1KAbNSvzSGa1Q3hNsmK8EuMbPMQ2+f30fNIzRr1dLxtm3B0ZoECBMRyElfo4NQoXMerUUB2FDHCYAOf4ga47ojFZaQOrVko3yo02ArTmSGn9guwbKOqGt8JkA1/i5SjSDZgWuGufx++XjBAAApr3Grw7Mra5A9gnIKkOyzqBZsTIHUOLnJgFNe404iDzEQQKQ4w9UDd4m84Mgjv3Lg4C8xTZ+pREQ17fRBL0MpCBAHgV5JgAFfq7i/PPlHqVba/VJOsFlAlDh15oDaq3+QTBJ34pAgGv8ARRQaq0+6lsRpJAd8JdEqwOShhpl+fFNbOJnKpsh1dNAmztR3TnAdgy28Ssd72InNilQZnM37CAByPHrnK/bHmG+JwApfoZ1fHZ9oeR58Tqz2RGuEoAcf1qA4vn2JH5pD9eoQCLHCbbMRwJc40dtxNrDtdTgMl051Nu10cu+XRAzEwKMTkQp8ad2wMPHafg00wrc1N5xAuSC3+g4mlp8SQBK4enDfxlnVVQDsZJgLwp0RSU3/Fy9UVzJKAoBrvFzTO3VIVS2Na3FDhIgN/xM4XKT0FiD616QEnLwEQGqHZDQBjO4EEaCX3VIimgZGC73mOJ/8I0A1/i5ChlPN2UAWAAAQPeI4l2w/Q83ZeiONyZ1lyX730p3vEkkQNIRR3S0yafAH2Ady+CxEtoIG8Ad+gefbkdn2QuCMxnX/tPaZho6O/IDrf3SB6H5ZWAAAAAASUVORK5CYII="/>
-            </g>
+      <rect class="shadow" x="8" y="43" width="16" height="1" fill="#c8c8c8"/>
+      <g transform="translate(0 11)">
+        <g class="jump">
+          <g clip-path="url(#c)">
+            <image class="frames" width="96" height="32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAAAgCAYAAADtwH1UAAACeElEQVR42u1avU4CQRCePbbCjl6h096EhMIXMDZQ8BLGBBPxIbCAhpewkIb4AhYkJvRQqdDTQWfWgrtzgeNu9mdu94xT3c/Mznzfzs7+ZAH+xakwhI5Q1Ne18VVI8Wc1KAbNSvzSGa1Q3hNsmK8EuMbPMQ2+f30fNIzRr1dLxtm3B0ZoECBMRyElfo4NQoXMerUUB2FDHCYAOf4ga47ojFZaQOrVko3yo02ArTmSGn9guwbKOqGt8JkA1/i5SjSDZgWuGufx++XjBAAApr3Grw7Mra5A9gnIKkOyzqBZsTIHUOLnJgFNe404iDzEQQKQ4w9UDd4m84Mgjv3Lg4C8xTZ+pREQ17fRBL0MpCBAHgV5JgAFfq7i/PPlHqVba/VJOsFlAlDh15oDaq3+QTBJ34pAgGv8ARRQaq0+6lsRpJAd8JdEqwOShhpl+fFNbOJnKpsh1dNAmztR3TnAdgy28Ssd72InNilQZnM37CAByPHrnK/bHmG+JwApfoZ1fHZ9oeR58Tqz2RGuEoAcf1qA4vn2JH5pD9eoQCLHCbbMRwJc40dtxNrDtdTgMl051Nu10cu+XRAzEwKMTkQp8ad2wMPHafg00wrc1N5xAuSC3+g4mlp8SQBK4enDfxlnVVQDsZJgLwp0RSU3/Fy9UVzJKAoBrvFzTO3VIVS2Na3FDhIgN/xM4XKT0FiD616QEnLwEQGqHZDQBjO4EEaCX3VIimgZGC73mOJ/8I0A1/i5ChlPN2UAWAAAQPeI4l2w/Q83ZeiONyZ1lyX730p3vEkkQNIRR3S0yafAH2Ady+CxEtoIG8Ad+gefbkdn2QuCMxnX/tPaZho6O/IDrf3SB6H5ZWAAAAAASUVORK5CYII="/>
           </g>
         </g>
       </g>
